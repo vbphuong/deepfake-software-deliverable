@@ -1,0 +1,43 @@
+{
+  "seed": 42,
+  "ssl_cfg": {
+    "direction": "sym",
+    "audio_norm": "window",
+    "shoulder_band": "all",
+    "segment_len": 40,
+    "epochs": 80,
+    "patience": 15,
+    "anchors_per_win": 8,
+    "n_neg_shift": 4,
+    "n_neg_other_win": 4,
+    "n_neg_cross_spk": 0
+  },
+  "direction": "sym",
+  "audio_norm": "window",
+  "segment_len": 40,
+  "segment_len_s": 4.0,
+  "anchors_per_win": 8,
+  "K_candidates": 9,
+  "n_neg_shift": 4,
+  "n_neg_other_win": 4,
+  "n_neg_cross_spk": 0,
+  "emb_dim": 64,
+  "lr": 0.001,
+  "batch_size": 64,
+  "epochs": 80,
+  "patience": 15,
+  "shoulder_in_channels": 4,
+  "shoulder_band": "all",
+  "include_quality_channels": false,
+  "audio_stats": {
+    "audio_energy_mean": 21.003124237060547,
+    "audio_energy_std": 13.688104629516602,
+    "audio_flatness_mean": 0.03638571500778198,
+    "audio_flatness_std": 0.05720158666372299,
+    "pause_duration_mean": 0.10022475570440292,
+    "pause_duration_std": 0.25478270649909973
+  },
+  "n_train_windows": 540,
+  "n_val_windows": 190,
+  "n_val_eval_items": 1520
+}

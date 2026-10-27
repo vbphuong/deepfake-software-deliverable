@@ -1,0 +1,81 @@
+seed: 42
+paths:
+  root: .
+  data: data
+  raw: data/raw
+  signals: data/signals
+  manifests: data/manifests
+  outputs: outputs
+digifakeav:
+  repo_id: cambrain/DigiFakeAV
+  folders:
+    rvra: Real_with_audio
+    fvfa: FVFA_with_audio
+    fvra: FVRA_with_audio
+  fps_default: 25
+  selected_files: []        # tar paths relative to repo root; team lead fills this in after reading the inventory
+hdtf:
+  annotations_dir: data/raw/hdtf/HDTF_dataset   # where the team clones the annotation repo
+  master_dir: data/raw/hdtf/master
+  max_height: 720
+  min_segment_s: 10
+  download:
+    retries: 4               # per stream, on any HTTP/extractor error
+    backoff_s: 30            # wait = backoff_s * attempt
+    sleep_between_s: 5       # between videos
+    cookies_from_browser: null   # e.g. "chrome" if 403 persists; null = not used
+  qc:
+    roi_sample_every_s: 0.5
+    min_face_found_frac: 0.8
+    freeze_thr: 0.1          # fixed 2026-10-03 after PLAN_02a review
+    freeze_max_run_s: 1.0
+    max_av_gap_s: 0.5        # master streams downloaded separately; catches gross truncation only
+    shoulder_band_h: [1.1, 1.9]
+    caption_spike_rate_thr: null
+    caption_labels: data/manifests/hdtf_caption_labels.csv   # columns: clip_id, has_captions, labeler; optional
+h0:
+  n_dev: 10
+  max_speaker_s: 300
+  min_segment_s: 20
+  min_speaker_s: 60
+  cut_diff_thr: 25
+  cut_pad_s: 1.0
+  resp_band_hz: [0.1, 0.7]
+  resp_rate_hz: 10
+  pre_s: [-1.0, 0.0]
+  post_s: [0.5, 2.0]
+  windows_s: [4, 8, 15, 30]
+  n_perm: 10000
+  n_boot: 2000
+  alpha: 0.01
+  auc_min: 0.60
+  coverage_min: 0.50
+  bonferroni_k: 1            # value change: H0-H report-only (amendment 08 §3)
+  head_roi_h: [0.0, 0.5]     # head ROI rows, in face-box heights from face_y
+  pause_dur_s: [0.25, 2.0]
+  pause_fill_s: 0.05
+  pause_grid:
+    k_db: [4, 6, 8, 10]
+    smooth_frames: [1, 5]
+    min_s: [0.15, 0.2, 0.3, 0.4]
+    max_s: [1.5, 2.0]
+  duration_bins_s: [0.15, 0.3, 0.4, 0.6, 1.0, 2.0]
+  spec_min_events: 3
+  spec_min_speakers: 30
+  spec_alpha: 0.05
+  multiple_testing: holm       # holm over bonferroni_k tests at family alpha
+  shoulder_lateral_x_w: [[-0.9, -0.1], [1.1, 1.9]]   # face widths from face_x
+  shoulder_min_side_w: 0.4     # face widths
+  shoulder_decode_w_max: 320
+  flow_texture_q: 0.75
+  flow_stride: 2
+
+pose_box:
+  width_frac: 0.35
+  y_top_frac: -0.25
+  y_bot_frac: 0.10
+  subtitle_gap_px: 20
+  min_valid_frac: 0.5
+  min_D_px: 40
+  sample_fps: 5
+  visibility_thr: 0.5

@@ -1,0 +1,12 @@
+fastapi
+uvicorn[standard]
+python-multipart
+torch
+numpy
+opencv-python
+mediapipe==0.10.14
+scipy
+librosa
+scikit-learn
+pandas<3.0
+imageio-ffmpeg

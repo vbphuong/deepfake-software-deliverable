@@ -1,0 +1,18 @@
+{
+  "variant": "M-mean",
+  "seed": 42,
+  "max_epochs": 40,
+  "frozen_epochs": 10,
+  "best_epoch": 29,
+  "best_val_auc": 0.9318,
+  "wall_time_s": 665.7,
+  "n_train_real": 540,
+  "n_train_fake": 464,
+  "variant_config": {
+    "random_init": false,
+    "use_attention": false,
+    "use_hints": true,
+    "event_only": false,
+    "use_b0": false
+  }
+}

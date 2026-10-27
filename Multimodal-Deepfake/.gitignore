@@ -1,0 +1,43 @@
+# secrets
+.env
+plans/
+
+# data and outputs: ignore contents, keep structure
+data/**
+!data/**/
+!data/**/.gitkeep
+
+outputs/**
+!outputs/**/
+!outputs/**/.gitkeep
+outputs/h0/parts/
+*.tmp
+
+
+# large binary types anywhere
+*.tar
+*.npy
+*.npz
+*.mp4
+*.wav
+*.pt
+*.pth
+*.onnx
+*.ckpt
+
+# Python
+__pycache__/
+*.egg-info/
+.venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS / IDE
+.DS_Store
+.vscode/
+.idea/
+
+# Tools
+.ruff_cache/
+.pytest_cache/

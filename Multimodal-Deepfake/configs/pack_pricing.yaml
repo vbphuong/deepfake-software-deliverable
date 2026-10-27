@@ -1,0 +1,27 @@
+# Pricing and GPU assignment configuration for H1 packs (PLAN_03)
+sec_per_job:
+  F1: 80.0      # measured pilot 5090
+  F2: 95.0      # measured pilot 5090
+  F3: 2813.0    # measured RTX 4090, 15 s clip
+
+usd_per_hour:
+  gpu_small: 0.15   # e.g. T4 / L4 / cloud small
+  gpu_large: 0.55   # e.g. RTX 5090 / A100 / cloud large
+
+gpu_assignment:
+  A:
+    F1: gpu_large
+    F2: gpu_large
+    F3: gpu_large
+  B:
+    F1: gpu_small
+    F2: gpu_small
+    F3: gpu_large
+
+bandwidth:
+  usd_per_tb: 35.0   # VN hosts ~26-40
+  download_gb:
+    f1_f2_machine: 20.0
+    f3_machine: 95.0
+
+default_mode: "A"
