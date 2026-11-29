@@ -2,33 +2,84 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ─── Google Fonts ─────────────────────────────────────────────────── */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap");
+
+/* ─── Design tokens ─────────────────────────────────────────────────── */
 :root {
-  color-scheme: dark;
+  color-scheme: light;
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --border: #E2E8F0;
+  --heading: #0F172A;
+  --body: #334155;
+  --muted: #64748B;
+  --brand: #2563EB;
+  --brand-dark: #1D4ED8;
+  --radius-card: 0.75rem;   /* rounded-xl */
+  --radius-btn: 0.5rem;     /* rounded-lg */
 }
 
+/* ─── Base reset ────────────────────────────────────────────────────── */
 html,
 body {
-  @apply bg-gray-900 text-white;
+  background-color: var(--bg);
+  color: var(--body);
   font-family: "Inter", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 6px;
-}
-::-webkit-scrollbar-track {
-  @apply bg-gray-800;
-}
-::-webkit-scrollbar-thumb {
-  @apply bg-gray-600 rounded-full;
+/* ─── Scrollbar (subtle light-mode) ────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #F1F5F9; }
+::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+
+/* ─── Focus ring ────────────────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
 }
 
-/* Drag-over highlight animation */
+/* ─── Drag-over pulse (light-mode) ─────────────────────────────────── */
 @keyframes border-pulse {
-  0%, 100% { border-color: rgb(99 102 241); }
-  50%       { border-color: rgb(165 180 252); }
+  0%, 100% { border-color: #2563EB; }
+  50%       { border-color: #93C5FD; }
 }
 
 .drop-active {
   animation: border-pulse 1s ease-in-out infinite;
+}
+
+/* ─── Utility: card ─────────────────────────────────────────────────── */
+@layer components {
+  .card {
+    @apply bg-white border border-[#E2E8F0] rounded-xl shadow-card;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-5 py-2.5 rounded-lg
+           bg-brand text-white font-semibold text-sm
+           hover:bg-brand-700 active:scale-[0.98]
+           transition-all duration-150 shadow-sm;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 px-5 py-2.5 rounded-lg
+           bg-white border border-[#E2E8F0] text-content-body font-semibold text-sm
+           hover:bg-surface-subtle hover:border-[#CBD5E1]
+           active:scale-[0.98] transition-all duration-150 shadow-sm;
+  }
+
+  .input {
+    @apply w-full px-4 py-2.5 rounded-lg border border-[#E2E8F0]
+           bg-white text-content-heading placeholder:text-content-muted
+           text-sm focus:outline-none focus:ring-2 focus:ring-brand/20
+           focus:border-brand transition-colors duration-150;
+  }
+
+  .section-label {
+    @apply text-xs font-semibold uppercase tracking-widest text-content-muted;
+  }
 }
